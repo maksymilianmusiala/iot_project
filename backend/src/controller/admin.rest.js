@@ -1,10 +1,11 @@
 import { Router } from "express";
 import * as database from "../database/mysql.connector.js";
 import logger from "../utils/logger.js";
+import { requireAdminToken } from "../middleware/adminAuth.js";
 
 const router = Router();
 
-router.post("/seed", async (req, res) => {
+router.post("/seed", requireAdminToken, async (req, res) => {
   try {
     const count = req.body.count ? Number(req.body.count) : 50;
 

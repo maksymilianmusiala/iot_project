@@ -6,12 +6,12 @@ services:
       - "3000:3000"
     environment:
       PORT: 3000
-      LOG_LEVEL: info
       DB_HOST: mysql
       DB_PORT: 3306
       DB_USER: system
       DB_PASSWORD: supersecret_system
       DB_NAME: iot_db
+      ADMIN_TOKEN: supersecret_admin_token
     depends_on:
       - mysql
     restart: unless-stopped
