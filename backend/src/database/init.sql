@@ -1,0 +1,11 @@
+CREATE DATABASE IF NOT EXISTS iot_db;
+
+USE iot_db;
+
+CREATE TABLE IF NOT EXISTS measurements (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    device VARCHAR(100) NOT NULL,
+    sensor VARCHAR(100) NOT NULL,
+    payload JSON NOT NULL,
+    received_at DATETIME NOT NULL
+);
