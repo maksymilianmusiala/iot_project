@@ -36,4 +36,36 @@ router.post("/seed", requireAdminToken, async (req, res) => {
   }
 });
 
+
+router.delete("/purge", requireAdminToken, async (req, res) => {
+  try {
+    const { confirm } = req.body;
+
+    if (confirm !== "DELETE_ALL") {
+      return res.status(400).json({
+        status: "error",
+        message: "Purge confirmation required. Send confirm: DELETE_ALL.",
+      });
+    }
+
+    const result = await database.purgeMeasurementData();
+
+    res.status(200).json({
+      status: "ok",
+      message: "All measurement records deleted",
+      deleted: result.deleted,
+    });
+  } catch (error) {
+    logger.error("DELETE /admin/purge error", {
+      message: error.message,
+      stack: error.stack,
+    });
+
+    res.status(500).json({
+      status: "error",
+      message: "Failed to purge measurement data",
+    });
+  }
+});
+
 export default router;

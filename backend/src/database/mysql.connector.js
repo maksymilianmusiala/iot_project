@@ -230,3 +230,28 @@ export const seedMockMeasurementData = async (count = 50) => {
 
   return insertedRows;
 };
+
+
+export const purgeMeasurementData = async () => {
+  const countQuery = `
+    SELECT COUNT(*) AS count
+    FROM measurements
+  `;
+
+  const deleteQuery = `
+    DELETE FROM measurements
+  `;
+
+  const [countRows] = await _pool.execute(countQuery);
+  const recordsCount = countRows[0].count;
+
+  await _pool.execute(deleteQuery);
+
+  logger.warn("All measurement data purged", {
+    deleted: recordsCount,
+  });
+
+  return {
+    deleted: recordsCount,
+  };
+};
