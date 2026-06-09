@@ -1,5 +1,6 @@
 import app from "./app.js";
 import { initDatabase } from "./database/mysql.connector.js";
+import logger from "./utils/logger.js";
 
 const PORT = process.env.PORT || 3000;
 
@@ -8,10 +9,17 @@ const startServer = async () => {
     await initDatabase();
 
     app.listen(PORT, "0.0.0.0", () => {
-      console.log(`Backend running on: http://0.0.0.0:${PORT}`);
+      logger.info("Backend started", {
+        url: `http://0.0.0.0:${PORT}`,
+        port: PORT,
+      });
     });
   } catch (error) {
-    console.error("CRITICAL - Backend startup failed:", error.message);
+    logger.error("CRITICAL - Backend startup failed", {
+      message: error.message,
+      stack: error.stack,
+    });
+
     process.exit(1);
   }
 };
