@@ -1,6 +1,7 @@
 import { Router } from "express";
 import * as database from "../database/mysql.connector.js";
 import logger from "../utils/logger.js";
+import { broadcastMeasurementData } from "./iot.socket.js";
 
 const router = Router();
 
@@ -175,6 +176,8 @@ router.post("/data", async (req, res) => {
     }
 
     const data = await database.addMeasurementData(req.body);
+
+    broadcastMeasurementData(data);
 
     logger.info("Measurement saved", {
       id: data.id,
