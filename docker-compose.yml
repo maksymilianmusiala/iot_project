@@ -1,6 +1,6 @@
 services:
   backend:
-    build: .
+    build: ./backend
     container_name: iot-backend
     ports:
       - "3000:3000"
@@ -12,6 +12,8 @@ services:
       DB_PASSWORD: supersecret_system
       DB_NAME: iot_db
       ADMIN_TOKEN: supersecret_admin_token
+      JWT_SECRET: supersecret_jwt_key
+      ADMIN_PASSWORD: admin123
     depends_on:
       - mysql
     restart: unless-stopped
@@ -28,8 +30,20 @@ services:
       - "3306:3306"
     volumes:
       - mysql_data:/var/lib/mysql
-      - ./src/database/init.sql:/docker-entrypoint-initdb.d/init.sql
+      - ./backend/src/database/init.sql:/docker-entrypoint-initdb.d/init.sql
     restart: unless-stopped
+
+frontend:
+  build:
+    context: ./frontend
+    args:
+      VITE_LOG_LEVEL: info
+  container_name: iot-frontend
+  ports:
+    - "5173:80"
+  depends_on:
+    - backend
+  restart: unless-stopped
 
 volumes:
   mysql_data:
